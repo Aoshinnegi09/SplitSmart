@@ -1,0 +1,9 @@
+.env
+node_modules/
+target/
+dist/
+*.log
+*.zip
+*.class
+.cache/
+coverage/

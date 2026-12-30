@@ -1,0 +1,1 @@
+Follow §36. Build one Spring application and a same-origin React client. Use PostgreSQL row locks to serialize mutations per group. Store amounts in INR paise and retain immutable postings. Derive balances before optimizing. Test financial invariants separately from HTTP integration. Package tracked source only.

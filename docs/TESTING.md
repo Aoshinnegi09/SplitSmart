@@ -1,0 +1,13 @@
+# Reproducing verification
+
+1. Use Java 21, Node 24 and Docker Desktop with Linux containers. Check available physical memory before building. Keep Maven, frontend builds and browser verification sequential.
+2. In backend set `$env:TEST_POSTGRES='true'` and run `.\mvnw.cmd -B package`. Testcontainers uses PostgreSQL 16 Alpine. With no flag the Docker-backed tests are skipped. ApplicationTest runs the actual HTTP stack with disposable PostgreSQL, Redis and Mailpit under the prod profile. JaCoCo HTML is under target/site/jacoco.
+3. In frontend run `npm.cmd ci`, `npm.cmd run coverage`, `npm.cmd run build` and `npm.cmd audit`.
+4. From the root run `.\verify-compose.ps1`. The harness generates an isolated project and in-memory configuration. It uses cached local build outputs, so rebuild first. Ports 8181 and 5175 must be available. Docker creates a dedicated volume and stops the services after testing. It preserves volumes. No existing project receives the test commands.
+5. For a separate native Windows PostgreSQL run use `.\verify.ps1`. This path disables Redis and does not exercise container faults. See the README for the headed demo.
+
+MoneyTest and InvariantsTest check 1,000 seeded split and large-graph cases and 400 seeded small graphs. SessionTest checks expiration. InfrastructureTest checks denial before history reads and database rejection of an unbalanced insert. Vitest and React Testing Library check registration validation, retry and empty states, private reporting, profile navigation, numeric parsing, CSV, date boundaries, reporting and server-rendered Graph output. reliability.mjs checks isolated infrastructure and HTTP behavior. smoke.mjs covers concurrent submission, synthetic data, authenticated browser screens, chart controls, CSV downloads and receipts. These scripts are not counted as individual JUnit or Vitest cases.
+
+The Compose backend starts in a separate process. ApplicationTest starts Spring inside the instrumented Surefire process. ApplicationTest contributes to JaCoCo. External Compose traffic is excluded. See FINAL_VERIFICATION.md for the measured scope.
+
+Use `.\verify-compose.ps1 -Standard` for the multi-stage path. The default is the memory-saving override. The Edge harness loads axe-core locally, visits the workspace at desktop and mobile widths and reports machine-detectable WCAG A and AA issues. Keyboard checks exercise Tab, Escape, modal containment and visible focus. A passing automated scan does not establish screen-reader interoperability.

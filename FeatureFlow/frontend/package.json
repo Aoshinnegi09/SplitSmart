@@ -1,0 +1,38 @@
+{
+  "name": "featureflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "coverage": "vitest run --maxWorkers=1 --coverage --coverage.include=src/**/*.{ts,tsx} --coverage.exclude=src/**/*.test.* --coverage.reporter=text --coverage.reporter=json-summary"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "@xyflow/react": "13.1.0",
+    "lucide-react": "^0.550.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.65.0",
+    "react-router-dom": "^7.9.0",
+    "recharts": "^3.3.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.0"
+  }
+}

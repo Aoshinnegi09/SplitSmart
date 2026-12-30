@@ -1,0 +1,1 @@
+{"schema":1,"project":"shop","environment":"dev","revision":2,"flags":{"checkout":{"version":1,"salt":"v1","fallback":false,"weights":[{"points":8669,"value":true}]},"control":{"version":1,"salt":"v1","fallback":"classic","weights":[]}}}

@@ -1,0 +1,11 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.local
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.local
+  database:
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=30"]

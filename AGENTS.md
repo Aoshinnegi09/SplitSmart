@@ -1,0 +1,1 @@
+Use PowerShell and Java 21. Follow PROJECT_SPEC.md §36 in order. Never execute imported user data or record secrets. Update FINAL_VERIFICATION.md and HANDOFF.md after changes.

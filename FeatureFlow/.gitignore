@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+.env
+*.log
+*.local
+playwright-report/
+test-results/
+
+FeatureFlow.zip
+FeatureFlow.zip.sha256
+
+coverage/
+checkpoints/
+
+.cache/

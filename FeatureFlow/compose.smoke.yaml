@@ -1,0 +1,24 @@
+services:
+  db:
+    mem_limit: 192m
+    command: ["postgres", "-c", "shared_buffers=16MB", "-c", "max_connections=20"]
+    environment:
+      PGDATA: /tmp/pgdata
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+  backend:
+    image: featureflow-backend:local
+    mem_limit: 352m
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx152m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC
+  redis:
+    mem_limit: 48m
+    command: ["redis-server", "--dir", "/tmp", "--appendonly", "yes", "--maxmemory", "16mb", "--maxmemory-policy", "allkeys-lru"]
+  frontend:
+    image: featureflow-frontend:local
+    mem_limit: 48m
+    environment:
+      NGINX_ENTRYPOINT_WORKER_PROCESSES_AUTOTUNE: "1"
+
+

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "project": "shop",
+  "environment": "dev",
+  "revision": 4,
+  "flags": {
+    "gate": {
+      "version": 1,
+      "salt": "v1",
+      "fallback": false,
+      "weights": [],
+      "target": {
+        "variations": {
+          "off": false,
+          "on": true
+        },
+        "off": "off",
+        "fallback": "off",
+        "requires": {},
+        "individuals": {},
+        "rules": [
+          {
+            "id": "country",
+            "any": false,
+            "conditions": [
+              {
+                "field": "country",
+                "op": "EQ",
+                "values": [
+                  "IN"
+                ]
+              }
+            ],
+            "variation": "on"
+          }
+        ],
+        "weights": []
+      }
+    },
+    "label": {
+      "version": 1,
+      "salt": "v1",
+      "fallback": "closed",
+      "weights": [],
+      "target": {
+        "variations": {
+          "off": "closed",
+          "on": "early",
+          "other": "later"
+        },
+        "off": "off",
+        "fallback": "off",
+        "requires": {
+          "gate": "on"
+        },
+        "individuals": {},
+        "rules": [
+          {
+            "id": "version",
+            "any": false,
+            "conditions": [
+              {
+                "field": "version",
+                "op": "VERSION_GTE",
+                "values": [
+                  "1.10.0"
+                ]
+              }
+            ],
+            "variation": "on"
+          },
+          {
+            "id": "country",
+            "any": false,
+            "conditions": [
+              {
+                "field": "country",
+                "op": "EQ",
+                "values": [
+                  "IN"
+                ]
+              }
+            ],
+            "variation": "other"
+          }
+        ],
+        "weights": []
+      }
+    },
+    "price": {
+      "version": 1,
+      "salt": "v1",
+      "fallback": 1,
+      "weights": [],
+      "target": {
+        "variations": {
+          "off": 1,
+          "on": 3
+        },
+        "off": "off",
+        "fallback": "off",
+        "requires": {},
+        "individuals": {},
+        "rules": [
+          {
+            "id": "value",
+            "any": false,
+            "conditions": [
+              {
+                "field": "value",
+                "op": "GT",
+                "values": [
+                  "2"
+                ]
+              }
+            ],
+            "variation": "on"
+          }
+        ],
+        "weights": []
+      }
+    },
+    "layout": {
+      "version": 1,
+      "salt": "v1",
+      "fallback": {
+        "theme": "blue"
+      },
+      "weights": [],
+      "target": {
+        "variations": {
+          "off": {
+            "theme": "blue"
+          },
+          "on": {
+            "theme": "mint"
+          }
+        },
+        "off": "off",
+        "fallback": "off",
+        "requires": {},
+        "individuals": {},
+        "rules": [
+          {
+            "id": "email",
+            "any": false,
+            "conditions": [
+              {
+                "field": "email",
+                "op": "ENDS",
+                "values": [
+                  "@example.test"
+                ]
+              }
+            ],
+            "variation": "on"
+          }
+        ],
+        "weights": []
+      }
+    }
+  }
+}

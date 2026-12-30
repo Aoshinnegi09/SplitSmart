@@ -1,0 +1,11 @@
+create table account(id uuid primary key, email text unique not null, name text not null, password text not null);
+create table sessions(id uuid primary key, person uuid references account not null, digest text unique not null, expires timestamptz not null);
+create table teams(id uuid primary key, name text not null, archived boolean default false not null);
+create table members(team uuid references teams, person uuid references account, role text not null check(role in ('OWNER','ADMIN','MEMBER','INVITED','LEFT')),primary key(team,person));
+create index by_person on members(person,role);
+create table events(id uuid primary key, team uuid references teams not null, actor uuid references account not null, kind text not null, body jsonb not null, created timestamptz default clock_timestamp() not null);
+create index timeline on events(team,created);
+create table postings(event uuid references events, person uuid references account, delta bigint not null, primary key(event,person));
+create table requests(actor uuid references account, token uuid, payload text not null, result uuid not null, primary key(actor,token));
+create table alerts(id uuid primary key, person uuid references account not null, message text not null, seen boolean default false, created timestamptz default now());
+create index inbox on alerts(person,created);

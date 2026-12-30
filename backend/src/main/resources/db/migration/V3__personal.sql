@@ -1,0 +1,2 @@
+create table personal(id uuid primary key,person uuid references account not null,title text not null,category text not null,day date not null,amount bigint not null check(amount>0),kind text not null check(kind in ('BUDGET','SPEND')),created timestamptz default clock_timestamp());
+create index private_history on personal(person,created desc);

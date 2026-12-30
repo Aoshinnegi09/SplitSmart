@@ -1,0 +1,78 @@
+name: Verify FeatureFlow
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      max-parallel: 1
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run coverage
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx --no-install prettier --check src
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test ../sdk/javascript/client.test.mjs ../sdk/javascript/offline.test.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm audit --omit=dev --audit-level=high
+      - if: runner.os == 'Windows'
+        working-directory: backend
+        run: |
+          ./mvnw.cmd -B '-Dtest=EngineTest,AllocationTest,GuardrailTest,RiskTest,ExperimentTest,CacheGateTest,HookTest' test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./mvnw.cmd -B -f ../sdk/java/pom.xml test
+      - if: runner.os == 'Linux'
+        working-directory: backend
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          sh mvnw -B '-Dflow.browser=true' '-Dflow.crash=true' verify
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          sh mvnw -B -f ../sdk/java/pom.xml test
+      - if: runner.os == 'Linux'
+        run: |
+          docker build -t featureflow-backend backend
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          docker build -t featureflow-frontend frontend
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-${{ runner.os }}
+          path: |
+            frontend/coverage/coverage-summary.json
+            backend/target/site/jacoco/
+            docs/screenshots/
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          scan-type: fs
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+
